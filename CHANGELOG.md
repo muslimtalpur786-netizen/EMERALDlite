@@ -2,7 +2,7 @@
 
 ## 2.0.0
 
-- Rebuild the app as Emerald Haptic Studio, an offline-first haptic pattern workbench.
+- Rebuild the app as Emerald, an offline-first haptic pattern workbench.
 - Add an editable cue timeline, per-cue intensity/duration/spacing controls, and on-device preview.
 - Add local recipe persistence, schema-versioned JSON import/export, and Kotlin snippet generation.
 - Fix library/compiler target compatibility and add a tagged APK release workflow.
