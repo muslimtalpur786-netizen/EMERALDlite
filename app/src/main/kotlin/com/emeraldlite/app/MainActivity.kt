@@ -4,16 +4,15 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.emeraldlite.app.ui.components.ControlPanel
-import com.emeraldlite.app.ui.components.EmeraldOrb
-import com.emeraldlite.app.ui.components.HapticInspectorSheet
-import com.emeraldlite.app.ui.state.PlaygroundState
+import com.emeraldlite.app.ui.components.PatternStudio
+import com.emeraldlite.app.ui.state.StudioState
 import com.emeraldlite.app.ui.theme.EmeraldTheme
 import com.emeraldlite.app.ui.theme.Night
 
@@ -33,34 +32,26 @@ class MainActivity : ComponentActivity() {
             )
         setContent {
             EmeraldTheme {
-                val playground: PlaygroundState = viewModel()
-                val state by playground.state.collectAsStateWithLifecycle()
+                val studio: StudioState = viewModel()
+                val state by studio.state.collectAsStateWithLifecycle()
                 Box(
-                    modifier = androidx.compose.ui.Modifier
-                        .fillMaxSize()
-                        .background(Night)
+                    modifier = Modifier.fillMaxSize().background(Night)
                 ) {
-                    EmeraldOrb(
-                        profile = state.profile,
-                        magneticDetents = state.magneticDetents,
-                        onFeedback = playground::playFeedback,
-                        onDetent = playground::playDetentTick
-                    )
-                    ControlPanel(
+                    PatternStudio(
                         state = state,
-                        onMaterialSelected = playground::selectMaterial,
-                        onParameterChanged = playground::setParameter,
-                        onMutate = playground::mutate,
-                        onToggleDetents = playground::toggleDetents,
-                        onOpenInspector = { playground.setInspectorOpen(true) }
+                        onSelectRecipe = studio::selectRecipe,
+                        onSelectCue = studio::selectCue,
+                        onUpdateCue = studio::updateCue,
+                        onAddCue = studio::addCue,
+                        onRemoveCue = studio::removeSelectedCue,
+                        onSaveRecipe = studio::saveRecipe,
+                        onImportRecipe = studio::importRecipe,
+                        onSelectMaterial = studio::selectMaterial,
+                        onToggleSound = studio::toggleSound,
+                        onPreview = studio::preview,
+                        onOpenInspector = { studio.setInspectorOpen(true) },
+                        onCloseInspector = { studio.setInspectorOpen(false) }
                     )
-                    if (state.inspectorOpen) {
-                        HapticInspectorSheet(
-                            state = state,
-                            onDismiss = { playground.setInspectorOpen(false) },
-                            onQuickTest = playground::playFeedback
-                        )
-                    }
                 }
             }
         }

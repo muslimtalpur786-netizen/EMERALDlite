@@ -14,7 +14,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.emeraldlite.app.ui.state.PlaygroundUiState
+import com.emeraldlite.app.ui.state.StudioUiState
 import com.emeraldlite.app.ui.theme.Muted
 import android.os.Build
 import android.os.VibrationEffect
@@ -22,7 +22,7 @@ import android.os.VibrationEffect
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HapticInspectorSheet(
-    state: PlaygroundUiState,
+    state: StudioUiState,
     onDismiss: () -> Unit,
     onQuickTest: () -> Unit
 ) {
@@ -45,12 +45,12 @@ fun HapticInspectorSheet(
                 if (capabilities?.hasAmplitudeControl == true) "Supported" else "Not supported"
             )
             InspectorRow("Android API", capabilities?.apiLevel?.toString() ?: "Unknown")
-            InspectorRow("Playback path", state.fallbackPath)
+            InspectorRow("Playback path", state.playbackPath)
             Text("Supported primitives", style = MaterialTheme.typography.titleMedium)
             val primitiveNames = capabilities?.supportedPrimitives.orEmpty().map(::primitiveName)
             Text(primitiveNames.takeIf { it.isNotEmpty() }?.joinToString(" · ") ?: "None reported; waveform fallback is used.", color = Muted)
             Button(onClick = onQuickTest, modifier = Modifier.fillMaxWidth()) {
-                Text("PLAY MATERIAL TEST")
+                Text("PREVIEW CURRENT RECIPE")
             }
         }
     }

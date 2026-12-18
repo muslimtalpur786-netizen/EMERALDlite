@@ -29,6 +29,34 @@ class HapticEngine(context: Context) {
         }
     }
 
+    fun play(recipe: HapticRecipe) {
+        val target = vibrator
+        if (target == null || !target.hasVibrator()) {
+            lastPlaybackPath = "No vibrator available"
+            return
+        }
+
+        val timings = LongArray(recipe.cues.size * 2)
+        val amplitudes = IntArray(recipe.cues.size * 2)
+        recipe.cues.forEachIndexed { index, cue ->
+            timings[index * 2] = cue.durationMs.toLong()
+            timings[index * 2 + 1] = cue.gapAfterMs.toLong()
+            amplitudes[index * 2] = cue.intensity
+            amplitudes[index * 2 + 1] = 0
+        }
+        val effect = if (target.hasAmplitudeControl()) {
+            VibrationEffect.createWaveform(timings, amplitudes, -1)
+        } else {
+            VibrationEffect.createWaveform(timings, -1)
+        }
+        target.vibrate(effect)
+        lastPlaybackPath = if (target.hasAmplitudeControl()) {
+            "Recipe waveform with amplitude control"
+        } else {
+            "Recipe timing waveform (motor has no amplitude control)"
+        }
+    }
+
     fun playTick() {
         val target = vibrator
         if (target == null || !target.hasVibrator()) {
