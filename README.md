@@ -1,46 +1,46 @@
 # Emerald Lite
 
-### Feel the materials. Explore the pulse.
+**Emerald Lite v1.2.0** is an open-source Android playground for expressive haptics, procedural sound, and spring-driven touch. Drag the orb, tune four material parameters, and explore Glass, Water, Metal, and Paper profiles. Magnetic Detents adds a tactile snapping grid.
 
-Turn every tap into a tiny sensory experience. Emerald Lite is an Android haptics playground with four expressive, material-inspired profiles: **Glass, Water, Metal, and Paper**. Touch and drag the glowing orb to feel synchronized vibration, procedural sound, and fluid motion.
+The project is Kotlin-only and uses Jetpack Compose, Material 3, and a reusable Android haptics library. It requires Android 8.0 (API 26) or newer. Effects are synthesized at runtime and are artistic interpretations rather than physical-material simulations.
 
-## Download
+## Modules
 
-**[Download Emerald Lite v1.1.1 for Android](https://github.com/muslimtalpur786-netizen/EMERALDlite/raw/refs/heads/main/downloads/EmeraldLite-v1.1.1.apk)**
+- `:emerald-haptics` is a UI-independent Android library with haptic capability probing, waveform and primitive playback, material profiles, and a lightweight procedural `AudioTrack` synthesizer. It has no Compose dependency.
+- `:app` is the full-screen Compose playground and depends on `:emerald-haptics`.
 
-Designed for Android 8 (API 26) and newer. Android 11+ can use layered haptic primitives when available; older versions use stronger material-specific vibration patterns. Android 17 and device-specific haptics/audio behavior have not been independently tested.
+To reuse the library from another module in this repository:
 
-## What makes it different
+```kotlin
+dependencies {
+    implementation(project(":emerald-haptics"))
+}
+```
 
-- **Four distinct feels:** bright glassy rings, playful water drops, resonant metal, and soft paper-like rustle.
-- **Touch-responsive:** vibration, sound, and animation follow the same springy interaction.
-- **Made for your phone:** uses built-in Android haptics and media volume; hardware and system settings affect the result.
-- **Simple and private:** no account or data collection.
+In an app that uses the library, declare `android.permission.VIBRATE`, then create `HapticEngine(context)` and `ProceduralAudioEngine()` as appropriate for your lifecycle. No network permissions, analytics, accounts, or network calls are used.
 
-These are artistic, material-inspired effects—not recordings or a physical-material simulator.
+## Build
 
-## Install safely
+Install JDK 17 and Android SDK platform/build tools 35, then run:
 
-1. Download the APK from the link above.
-2. Verify its SHA-256 checksum before installing:
+```bash
+./gradlew assembleDebug
+```
 
-   ```text
-   7e49abd90ba6431ffd37cb0b579a6f86d20b16b5be9fef6f52b5eca17de5992d
-   ```
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. CI builds this APK for pushes and pull requests.
 
-   On Windows, run `Get-FileHash .\EmeraldLite-v1.1.1.apk -Algorithm SHA256`. On macOS or Linux, run `shasum -a 256 EmeraldLite-v1.1.1.apk` or `sha256sum EmeraldLite-v1.1.1.apk`. The result should match the value above.
-3. Open the APK and follow Android's installer prompts. If Android asks, allow installs for the browser or file manager you used, then turn that permission off again afterward.
+### Release signing
 
-The checksum confirms the file matches this published build; it is not a third-party security certification. This is a debug-signed build, so installing a future version may require uninstalling this one first. Android also requires you to confirm each sideloaded update. Compatibility is intended, not independently tested, across every Android release and manufacturer.
+Release signing is optional for local builds. Set `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` in the build environment; the release signing configuration is enabled only when all four are present. For CI publishing, store the values as protected repository or environment secrets and expose them to the Gradle build step. Do not commit the keystore or credentials.
 
-## About
+## Hardware variance
 
-Emerald Lite demonstrates how haptics, sound, and animation can make touch feel more expressive. Choose a profile, tap the orb, and explore the difference. Feedback intensity varies by phone hardware, Android version, volume, and system settings.
+Haptics differ by motor, Android version, system settings, case, and manufacturer tuning. Android 11+ devices can provide composition primitives; other devices use amplitude or timing waveform fallbacks. Audio depends on media volume and device output. The capability inspector reports the path available on the current device.
 
-The app's source is maintained separately and is not included in this download repository.
+## Demo
 
-### What's new in v1.1.1
+> **20-second demo video with internal audio:** add a hosted preview here when one is available.
 
-- Restored the immersive full-screen orb with a cleaner floating material and feedback panel.
-- Simplified the app description.
-- Strengthened and differentiated the Glass, Water, Metal, and Paper vibration patterns where supported.
+## License
+
+MIT. See [LICENSE](LICENSE).
