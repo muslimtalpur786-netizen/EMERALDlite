@@ -54,7 +54,8 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           apk="EmeraldLite-${version}.apk"
           cp release-apk/app-debug.apk "$apk"
-          gh release create "$GITHUB_REF_NAME" "$apk" \
+          cp "$apk" EmeraldLite.apk
+          gh release create "$GITHUB_REF_NAME" "$apk" EmeraldLite.apk \
             --repo "$GITHUB_REPOSITORY" \
             --title "Emerald Lite ${version}" \
             --generate-notes
