@@ -1,0 +1,38 @@
+[
+  {
+    "type": "GLASS",
+    "name": "Glass",
+    "tension": 0.88,
+    "grain": 0.18,
+    "decay": 0.34,
+    "pitch": 0.92,
+    "colorHex": "7ce6c0"
+  },
+  {
+    "type": "WATER",
+    "name": "Water",
+    "tension": 0.28,
+    "grain": 0.34,
+    "decay": 0.58,
+    "pitch": 0.64,
+    "colorHex": "55bceb"
+  },
+  {
+    "type": "METAL",
+    "name": "Metal",
+    "tension": 0.92,
+    "grain": 0.46,
+    "decay": 0.86,
+    "pitch": 0.48,
+    "colorHex": "d6b77a"
+  },
+  {
+    "type": "PAPER",
+    "name": "Paper",
+    "tension": 0.38,
+    "grain": 0.94,
+    "decay": 0.22,
+    "pitch": 0.42,
+    "colorHex": "e2c9a6"
+  }
+]
