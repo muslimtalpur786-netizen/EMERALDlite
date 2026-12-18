@@ -3,7 +3,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="Emerald Lite"
+        android:label="Emerald Haptic Studio"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity

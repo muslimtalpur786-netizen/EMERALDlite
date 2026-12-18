@@ -1,0 +1,46 @@
+[
+  {
+    "schemaVersion": 1,
+    "name": "Soft tap",
+    "cues": [
+      { "durationMs": 24, "gapAfterMs": 0, "intensity": 110 }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "name": "Double tap",
+    "cues": [
+      { "durationMs": 28, "gapAfterMs": 90, "intensity": 175 },
+      { "durationMs": 32, "gapAfterMs": 0, "intensity": 205 }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "name": "Heartbeat",
+    "cues": [
+      { "durationMs": 58, "gapAfterMs": 75, "intensity": 220 },
+      { "durationMs": 42, "gapAfterMs": 220, "intensity": 150 },
+      { "durationMs": 58, "gapAfterMs": 75, "intensity": 220 },
+      { "durationMs": 42, "gapAfterMs": 0, "intensity": 150 }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "name": "Urgent",
+    "cues": [
+      { "durationMs": 42, "gapAfterMs": 65, "intensity": 255 },
+      { "durationMs": 42, "gapAfterMs": 65, "intensity": 255 },
+      { "durationMs": 110, "gapAfterMs": 0, "intensity": 220 }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "name": "Soft texture",
+    "cues": [
+      { "durationMs": 14, "gapAfterMs": 34, "intensity": 76 },
+      { "durationMs": 20, "gapAfterMs": 26, "intensity": 106 },
+      { "durationMs": 12, "gapAfterMs": 41, "intensity": 68 },
+      { "durationMs": 18, "gapAfterMs": 0, "intensity": 94 }
+    ]
+  }
+]

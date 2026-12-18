@@ -1,17 +1,28 @@
-# Emerald Lite
+# Emerald Haptic Studio
 
-[⬇️ **Download Emerald Lite v1.2.0 for Android**](https://github.com/muslimtalpur786-netizen/EMERALDlite/releases/latest/download/EmeraldLite-1.2.0.apk)
+[![Latest APK](https://img.shields.io/github/v/release/muslimtalpur786-netizen/EMERALDlite?label=download%20Android%20APK&color=1c9a70)](https://github.com/muslimtalpur786-netizen/EMERALDlite/releases/latest)
 
-**Emerald Lite v1.2.0** is an open-source Android playground for expressive haptics, procedural sound, and spring-driven touch. Drag the orb, tune four material parameters, and explore Glass, Water, Metal, and Paper profiles. Magnetic Detents adds a tactile snapping grid.
+**An offline-first haptic design workbench for Android.** Build a tactile rhythm cue by cue, feel it on real hardware, and hand the exact recipe to an engineer as JSON or ready-to-use Kotlin. No account, cloud, analytics, or network permission.
 
-The project is Kotlin-only and uses Jetpack Compose, Material 3, and a reusable Android haptics library. It requires Android 8.0 (API 26) or newer. Effects are synthesized at runtime and are artistic interpretations rather than physical-material simulations.
+> **Get the app:** [Download the latest Android APK](https://github.com/muslimtalpur786-netizen/EMERALDlite/releases/latest/download/EmeraldLite-2.0.0.apk) · Android 8.0+ (API 26)
 
-## Modules
+## Why this exists
 
-- `:emerald-haptics` is a UI-independent Android library with haptic capability probing, waveform and primitive playback, material profiles, and a lightweight procedural `AudioTrack` synthesizer. It has no Compose dependency.
-- `:app` is the full-screen Compose playground and depends on `:emerald-haptics`.
+Haptics are hard to design from code alone and impossible to judge from a mockup. Emerald puts iteration on the device: adjust pulse intensity, duration, and spacing, audition a material-inspired sound reference, and inspect what the phone can actually play. Export the result instead of translating a vague “make it feel softer” handoff.
 
-To reuse the library from another module in this repository:
+## In the studio
+
+- **Author rhythms:** start from five useful patterns, select any cue on the timeline, tune it, add or remove cues, and preview the sequence.
+- **Feel the hardware:** Android 11+ composition primitives and amplitude control are reported by the device inspector; recipe playback uses an amplitude waveform when available and a timing waveform otherwise.
+- **Work with your team:** save recipes locally, share versioned JSON, import a recipe file, or copy a Kotlin snippet into your app.
+- **Hear a reference:** pair the haptic with a procedural material tone; Glass, Water, Metal, and Paper profiles are synthesized locally.
+- **Stay private:** recipes stay on-device unless you explicitly share or export them. The app requests only `VIBRATE`.
+
+Haptic intensity varies significantly between motors and OEM tuning. Recipes preserve timing and requested amplitude; they cannot make different devices feel identical.
+
+## Use the library
+
+`:emerald-haptics` is a pure Android library with no Compose or app UI dependency. Add the module to an Android project, then declare the vibrator permission in the consuming app's manifest:
 
 ```kotlin
 dependencies {
@@ -19,29 +30,50 @@ dependencies {
 }
 ```
 
-In an app that uses the library, declare `android.permission.VIBRATE`, then create `HapticEngine(context)` and `ProceduralAudioEngine()` as appropriate for your lifecycle. No network permissions, analytics, accounts, or network calls are used.
+```xml
+<uses-permission android:name="android.permission.VIBRATE" />
+```
 
-## Build
+```kotlin
+val haptics = HapticEngine(context)
+val success = HapticRecipe(
+    name = "Success",
+    cues = listOf(
+        HapticCue(durationMs = 28, gapAfterMs = 75, intensity = 150),
+        HapticCue(durationMs = 52, gapAfterMs = 0, intensity = 230)
+    )
+)
+haptics.play(success)
+```
 
-Install JDK 17 and Android SDK platform/build tools 35, then run:
+Recipes are validated, limited to 16 cues, and portable as JSON. The app's **Copy Kotlin** action emits the same recipe plus the playback call.
+
+## Build from source
+
+Requirements: JDK 17 and Android SDK platform/build tools 35.
 
 ```bash
+git clone https://github.com/muslimtalpur786-netizen/EMERALDlite.git
+cd EMERALDlite
 ./gradlew assembleDebug
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. CI builds this APK for pushes and pull requests.
+Install `app/build/outputs/apk/debug/app-debug.apk` on an Android 8+ device. Android may ask you to allow APK installs from your file manager or browser.
 
-### Release signing
+Pushes and pull requests assemble the debug APK in GitHub Actions. A `v*` tag builds the APK and attaches it to a GitHub Release; the repository's download link always points at the latest release. Release signing can be configured with `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD`; never commit signing keys or passwords.
 
-Release signing is optional for local builds. Set `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` in the build environment; the release signing configuration is enabled only when all four are present. For CI publishing, store the values as protected repository or environment secrets and expose them to the Gradle build step. Do not commit the keystore or credentials.
+## Project map
 
-## Hardware variance
+| Path | Purpose |
+| --- | --- |
+| `:app` | Compose haptic editor, timeline, device inspector, local library, and import/export |
+| `:emerald-haptics` | Reusable recipe model, JSON codec, capability probing, waveform/primitive playback, and procedural audio |
+| `presets/` | Shareable starter recipes and audio-material parameters |
+| `docs/recipe-format.md` | Recipe schema, constraints, and compatibility contract |
 
-Haptics differ by motor, Android version, system settings, case, and manufacturer tuning. Android 11+ devices can provide composition primitives; other devices use amplitude or timing waveform fallbacks. Audio depends on media volume and device output. The capability inspector reports the path available on the current device.
+## Contributing
 
-## Demo
-
-> **20-second demo video with internal audio:** add a hosted preview here when one is available.
+Small, reproducible improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and add device reports using the template in [docs/device-notes.md](docs/device-notes.md). Please include Android version, device model, playback path, and the recipe tested; never include personal identifiers.
 
 ## License
 
