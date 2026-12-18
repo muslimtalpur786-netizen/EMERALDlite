@@ -71,13 +71,24 @@ class HapticEngine(context: Context) {
     }
 
     private fun primitivePattern(type: MaterialType): List<Pair<Int, Float>> {
-        val composition = VibrationEffect.Composition
         return when (type) {
-            MaterialType.GLASS -> listOf(composition.PRIMITIVE_CLICK to 0.8f, composition.PRIMITIVE_TICK to 0.45f)
-            MaterialType.WATER -> listOf(composition.PRIMITIVE_LOW_TICK to 0.65f, composition.PRIMITIVE_TICK to 0.32f)
-            MaterialType.METAL -> listOf(composition.PRIMITIVE_THUD to 0.82f, composition.PRIMITIVE_CLICK to 0.55f)
-            MaterialType.PAPER -> listOf(composition.PRIMITIVE_TICK to 0.35f, composition.PRIMITIVE_LOW_TICK to 0.24f)
-            MaterialType.CUSTOM -> listOf(composition.PRIMITIVE_CLICK to 0.55f)
+            MaterialType.GLASS -> listOf(
+                VibrationEffect.Composition.PRIMITIVE_CLICK to 0.8f,
+                VibrationEffect.Composition.PRIMITIVE_TICK to 0.45f
+            )
+            MaterialType.WATER -> listOf(
+                VibrationEffect.Composition.PRIMITIVE_LOW_TICK to 0.65f,
+                VibrationEffect.Composition.PRIMITIVE_TICK to 0.32f
+            )
+            MaterialType.METAL -> listOf(
+                VibrationEffect.Composition.PRIMITIVE_THUD to 0.82f,
+                VibrationEffect.Composition.PRIMITIVE_CLICK to 0.55f
+            )
+            MaterialType.PAPER -> listOf(
+                VibrationEffect.Composition.PRIMITIVE_TICK to 0.35f,
+                VibrationEffect.Composition.PRIMITIVE_LOW_TICK to 0.24f
+            )
+            MaterialType.CUSTOM -> listOf(VibrationEffect.Composition.PRIMITIVE_CLICK to 0.55f)
         }
     }
 
