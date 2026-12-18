@@ -6,9 +6,9 @@ Turn every tap into a tiny sensory experience. Emerald Lite is a no-root Android
 
 ## Download
 
-**[Download Emerald Lite v1.0.1 for Android](https://github.com/muslimtalpur786-netizen/EMERALDlite/raw/refs/heads/main/downloads/EmeraldLite-v1.0.1.apk)**
+**[Download Emerald Lite v1.1.0 for Android](https://github.com/muslimtalpur786-netizen/EMERALDlite/raw/refs/heads/main/downloads/EmeraldLite-v1.1.0.apk)**
 
-Requires Android 13 (API 33) or newer. The APK is 2.3 MB.
+Designed for Android 8 (API 26) and newer. Android 11+ can use richer haptic primitives when available; older versions use material-specific vibration patterns. The APK is about 814 KB. Android 17 and device-specific haptics/audio behavior have not been independently tested.
 
 ## What makes it different
 
@@ -25,13 +25,13 @@ These are artistic, material-inspired effects—not recordings or a physical-mat
 2. Verify its SHA-256 checksum before installing:
 
    ```text
-   6c704ec788d8f4785adec931efb477e2105b78fd0086739e718e6f9ab8153ecd
+   67e0c53ce2c84d7b3a5b32da861e07620230ecc06d1921a0c8a92560e76ea351
    ```
 
-   On Windows, run `Get-FileHash .\EmeraldLite-v1.0.1.apk -Algorithm SHA256`. On macOS or Linux, run `shasum -a 256 EmeraldLite-v1.0.1.apk` or `sha256sum EmeraldLite-v1.0.1.apk`. The result should match the value above.
+   On Windows, run `Get-FileHash .\EmeraldLite-v1.1.0.apk -Algorithm SHA256`. On macOS or Linux, run `shasum -a 256 EmeraldLite-v1.1.0.apk` or `sha256sum EmeraldLite-v1.1.0.apk`. The result should match the value above.
 3. Open the APK and follow Android's installer prompts. If Android asks, allow installs for the browser or file manager you used, then turn that permission off again afterward.
 
-The checksum confirms the file matches this published build; it is not a third-party security certification. This is a debug-signed build, so installing a future version may require uninstalling this one first. Android also requires you to confirm each sideloaded update.
+The checksum confirms the file matches this published build; it is not a third-party security certification. This is a debug-signed build, so installing a future version may require uninstalling this one first. Android also requires you to confirm each sideloaded update. Compatibility is intended, not independently tested, across every Android release and manufacturer.
 
 ## About
 

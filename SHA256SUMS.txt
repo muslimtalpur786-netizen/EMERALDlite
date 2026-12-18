@@ -1,1 +1,1 @@
-6c704ec788d8f4785adec931efb477e2105b78fd0086739e718e6f9ab8153ecd  downloads/EmeraldLite-v1.0.1.apk
+67e0c53ce2c84d7b3a5b32da861e07620230ecc06d1921a0c8a92560e76ea351  downloads/EmeraldLite-v1.1.0.apk
