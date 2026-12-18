@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+- Refresh the studio with layered translucent surfaces, clearer hierarchy, and a softer emerald palette.
+- Use edge-to-edge system bars and preserve native status/navigation controls.
+- Keep the visual treatment lightweight: no blur, continuous animation, or added runtime dependencies.
+
 ## 2.0.0
 
 - Rebuild the app as Emerald, an offline-first haptic pattern workbench.

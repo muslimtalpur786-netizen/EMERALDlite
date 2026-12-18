@@ -6,11 +6,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 val Night = Color(0xFF080D0B)
-val Panel = Color(0xFF111A17)
-val SurfaceElevated = Color(0xFF14201B)
-val Accent = Color(0xFF72E8B4)
-val Muted = Color(0xFF95A69F)
-private val Sky = Color(0xFF77C8F3)
+val Panel = Color(0xFF111B17)
+val SurfaceElevated = Color(0xFF16221D)
+val Accent = Color(0xFF81EBC0)
+val Muted = Color(0xFFA3B4AC)
+private val Sky = Color(0xFF83CFF2)
 
 private val EmeraldColors = darkColorScheme(
     primary = Accent,
@@ -21,9 +21,9 @@ private val EmeraldColors = darkColorScheme(
     onBackground = Color(0xFFE6F0EB),
     surface = Panel,
     onSurface = Color(0xFFE6F0EB),
-    surfaceVariant = Color(0xFF1B2923),
+    surfaceVariant = Color(0xFF1C2B24),
     onSurfaceVariant = Muted,
-    outline = Color(0xFF35443D)
+    outline = Color(0xFF3A5146)
 )
 
 @Composable
