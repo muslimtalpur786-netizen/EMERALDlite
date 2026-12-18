@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "EMERALDlite"
+rootProject.name = "Emerald"
 include(":app", ":emerald-haptics")

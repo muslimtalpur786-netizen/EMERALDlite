@@ -44,7 +44,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: emerald-lite-debug
+          name: emerald-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
@@ -58,7 +58,7 @@ jobs:
       - name: Download debug APK
         uses: actions/download-artifact@v4
         with:
-          name: emerald-lite-debug
+          name: emerald-debug
           path: release-apk
 
       - name: Publish APK release
@@ -72,16 +72,27 @@ jobs:
             exit 1
           fi
           version="${tag#v}"
-          apk="EmeraldLite-${version}.apk"
+          apk="Emerald-${version}.apk"
           cp release-apk/app-debug.apk "$apk"
-          cp "$apk" EmeraldLite.apk
+          cp "$apk" Emerald.apk
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$tag" "$apk" EmeraldLite.apk \
+            gh release edit "$tag" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Emerald ${version}" \
+              --notes "Offline-first Android haptic workbench. Design pulse patterns, preview on-device, and export recipes as JSON or Kotlin. Requires Android 8.0+ (API 26)."
+            gh release upload "$tag" "$apk" Emerald.apk \
               --repo "$GITHUB_REPOSITORY" \
               --clobber
+            for old_asset in "EmeraldLite-${version}.apk" EmeraldLite.apk; do
+              if gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq "$old_asset"; then
+                gh release delete-asset "$tag" "$old_asset" \
+                  --repo "$GITHUB_REPOSITORY" \
+                  --yes
+              fi
+            done
           else
-            gh release create "$tag" "$apk" EmeraldLite.apk \
+            gh release create "$tag" "$apk" Emerald.apk \
               --repo "$GITHUB_REPOSITORY" \
-              --title "Emerald Lite ${version}" \
-              --generate-notes
+              --title "Emerald ${version}" \
+              --notes "Offline-first Android haptic workbench. Design pulse patterns, preview on-device, and export recipes as JSON or Kotlin. Requires Android 8.0+ (API 26)."
           fi

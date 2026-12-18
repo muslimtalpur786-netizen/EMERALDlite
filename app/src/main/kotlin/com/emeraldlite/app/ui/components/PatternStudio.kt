@@ -211,8 +211,8 @@ private fun Header(onOpenInspector: () -> Unit) {
                 .weight(1f)
                 .padding(start = 11.dp)
         ) {
-            Text("EMERALD / HAPTIC STUDIO", style = MaterialTheme.typography.labelMedium, color = Accent)
-            Text("ANDROID DESIGN TOOL", style = MaterialTheme.typography.labelSmall, color = Muted)
+            Text("EMERALD", style = MaterialTheme.typography.labelMedium, color = Accent)
+            Text("TACTILE DESIGN WORKBENCH", style = MaterialTheme.typography.labelSmall, color = Muted)
         }
         TextButton(onClick = onOpenInspector) {
             Text("DEVICE")

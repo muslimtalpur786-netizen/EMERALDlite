@@ -1,10 +1,10 @@
-# Emerald Haptic Studio
+# Emerald
 
 [![Latest APK](https://img.shields.io/github/v/release/muslimtalpur786-netizen/EMERALDlite?label=download%20Android%20APK&color=1c9a70)](https://github.com/muslimtalpur786-netizen/EMERALDlite/releases/latest)
 
-**An offline-first haptic design workbench for Android.** Build a tactile rhythm cue by cue, feel it on real hardware, and hand the exact recipe to an engineer as JSON or ready-to-use Kotlin. No account, cloud, analytics, or network permission.
+**Emerald is an offline-first haptic design workbench for Android.** Build a tactile rhythm cue by cue, feel it on real hardware, and hand the exact recipe to an engineer as JSON or ready-to-use Kotlin. No account, cloud, analytics, or network permission.
 
-> **Get the app:** [Download the latest Android APK](https://github.com/muslimtalpur786-netizen/EMERALDlite/releases/latest/download/EmeraldLite.apk) · Android 8.0+ (API 26)
+> **Get the app:** [Download Emerald for Android](https://github.com/muslimtalpur786-netizen/EMERALDlite/releases/latest/download/Emerald.apk) · Android 8.0+ (API 26)
 
 ## Why this exists
 
