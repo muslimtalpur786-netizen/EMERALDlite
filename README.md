@@ -1,6 +1,6 @@
 # Emerald Lite
 
-[⬇️ **Download Emerald Lite v1.2.0 for Android**](https://github.com/muslimtalpur786-netizen/EMERALDlite/releases/latest/download/EmeraldLite-v1.2.0.apk)
+[⬇️ **Download Emerald Lite v1.2.0 for Android**](https://github.com/muslimtalpur786-netizen/EMERALDlite/releases/latest/download/EmeraldLite-1.2.0.apk)
 
 **Emerald Lite v1.2.0** is an open-source Android playground for expressive haptics, procedural sound, and spring-driven touch. Drag the orb, tune four material parameters, and explore Glass, Water, Metal, and Paper profiles. Magnetic Detents adds a tactile snapping grid.
 
