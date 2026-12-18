@@ -16,6 +16,7 @@ Haptics are hard to design from code alone and impossible to judge from a mockup
 - **Feel the hardware:** Android 11+ composition primitives and amplitude control are reported by the device inspector; recipe playback uses an amplitude waveform when available and a timing waveform otherwise.
 - **Work with your team:** save recipes locally, share versioned JSON, import a recipe file, or copy a Kotlin snippet into your app.
 - **Hear a reference:** pair the haptic with a procedural material tone; Glass, Water, Metal, and Paper profiles are synthesized locally.
+- **Stay smooth on everyday phones:** the interface uses lightweight translucent surfaces and static gradients rather than blur or always-running animations.
 - **Stay private:** recipes stay on-device unless you explicitly share or export them. The app requests only `VIBRATE`.
 
 Haptic intensity varies significantly between motors and OEM tuning. Recipes preserve timing and requested amplitude; they cannot make different devices feel identical.

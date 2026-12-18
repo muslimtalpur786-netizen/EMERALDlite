@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -97,7 +99,11 @@ fun PatternStudio(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(
+                Brush.verticalGradient(
+                    listOf(Color(0xFF0B1511), MaterialTheme.colorScheme.background, Color(0xFF080D0B))
+                )
+            )
     ) {
         Column(
             modifier = Modifier
@@ -200,8 +206,8 @@ private fun Header(onOpenInspector: () -> Unit) {
         Box(
             modifier = Modifier
                 .clip(CircleShape)
-                .background(Accent.copy(alpha = 0.17f))
-                .padding(11.dp),
+                .background(Accent.copy(alpha = 0.12f))
+                .padding(12.dp),
             contentAlignment = Alignment.Center
         ) {
             Text("E", color = Accent, fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleMedium)
@@ -222,13 +228,24 @@ private fun Header(onOpenInspector: () -> Unit) {
 
 @Composable
 private fun Intro() {
-    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        Text("Design the feel.", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.SemiBold)
-        Text(
-            "Compose a rhythm. Preview on hardware. Export a recipe your team can ship.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = Muted
-        )
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = Color.White.copy(alpha = 0.035f),
+        shape = RoundedCornerShape(24.dp),
+        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.07f))
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 18.dp, vertical = 17.dp),
+            verticalArrangement = Arrangement.spacedBy(7.dp)
+        ) {
+            Text("HAPTIC DESIGN · OFFLINE", style = MaterialTheme.typography.labelSmall, color = Accent)
+            Text("Design the feel.", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.SemiBold)
+            Text(
+                "Shape a rhythm, feel it on your device, then share a recipe ready to ship.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Muted
+            )
+        }
     }
 }
 
@@ -298,8 +315,9 @@ private fun TimelineCard(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = SurfaceElevated,
-        shape = RoundedCornerShape(24.dp)
+        color = SurfaceElevated.copy(alpha = 0.88f),
+        shape = RoundedCornerShape(24.dp),
+        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.07f))
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -372,8 +390,9 @@ private fun SoundLayer(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = Color(0xFF101A20),
-        shape = RoundedCornerShape(22.dp)
+        color = Color(0xFF142029).copy(alpha = 0.84f),
+        shape = RoundedCornerShape(22.dp),
+        border = BorderStroke(1.dp, Color(0xFF83CFF2).copy(alpha = 0.12f))
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
